@@ -1,0 +1,370 @@
+/* =============================================================================
+   animations.css - Keyframes, Transitions, Interactive States
+   Heap Sort Visualizer
+   ============================================================================= */
+
+/* --------------------------------------------------------------------------- */
+
+/* Keyframe Definitions                                                           */
+
+/* --------------------------------------------------------------------------- */
+
+/* Tutorial description text fade/slide in */
+@keyframes textFadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Subtle pulse for active/comparing nodes */
+@keyframes nodePulse {
+	0%,
+	100% {
+		box-shadow: 0 0 0 0 rgb(59 130 246 / 0%);
+	}
+
+	50% {
+		box-shadow: 0 0 0 6px rgb(59 130 246 / 15%);
+	}
+}
+
+/* SVG node pulse (for circle elements) */
+@keyframes svgPulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0.75;
+	}
+}
+
+/* Swap animation: bar briefly scales up then back */
+@keyframes barSwap {
+	0% {
+		transform: scaleX(1) scaleY(1);
+	}
+
+	30% {
+		transform: scaleX(1.06) scaleY(1.04);
+	}
+
+	60% {
+		transform: scaleX(0.96) scaleY(0.98);
+	}
+
+	100% {
+		transform: scaleX(1) scaleY(1);
+	}
+}
+
+/* Completion celebration: sorted bar scales up briefly */
+@keyframes barSorted {
+	0% {
+		transform: scaleY(1);
+	}
+
+	40% {
+		transform: scaleY(1.05);
+	}
+
+	100% {
+		transform: scaleY(1);
+	}
+}
+
+/* Code line highlight flash */
+@keyframes lineFlash {
+	0% {
+		background-color: rgb(251 191 36 / 0%);
+	}
+
+	30% {
+		background-color: rgb(251 191 36 / 25%);
+	}
+
+	100% {
+		background-color: rgb(255 251 235 / 100%);
+	}
+}
+
+/* Button ripple */
+@keyframes ripple {
+	to {
+		transform: scale(4);
+		opacity: 0;
+	}
+}
+
+/* Spin for loading/running indicator */
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Fade in for panels */
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+/* Slide down from top */
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-8px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Tutorial Text Animation                                                        */
+
+/* --------------------------------------------------------------------------- */
+
+.tutorial-description {
+	animation: textFadeIn 280ms ease-out both;
+}
+
+.tutorial-description.is-updating {
+	animation: textFadeIn 220ms ease-out both;
+}
+
+/* Step label badge pulse when step changes */
+.tutorial-label.is-new {
+	animation: svgPulse 400ms ease-in-out;
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Array Bar Transitions                                                          */
+
+/* --------------------------------------------------------------------------- */
+
+.array-bar-fill {
+	transition:
+		height var(--transition-slow),
+		background-color var(--transition-normal),
+		box-shadow var(--transition-normal);
+	will-change: height, background-color;
+}
+
+/* Swap state: brief scale animation */
+.array-bar-fill--swapping {
+	animation: barSwap var(--transition-slow) ease-in-out;
+}
+
+/* Sorted state: subtle bounce in */
+.array-bar-fill--sorted {
+	animation: barSorted 250ms ease-out;
+}
+
+/* Comparing state: pulse */
+.array-bar-fill--comparing {
+	animation: nodePulse 600ms ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Tree Node Transitions                                                          */
+
+/* --------------------------------------------------------------------------- */
+
+.tree-node circle {
+	transition:
+		fill var(--transition-normal),
+		stroke var(--transition-normal),
+		stroke-width var(--transition-fast);
+	will-change: fill;
+}
+
+.tree-node text {
+	transition: fill var(--transition-normal);
+}
+
+/* Comparing nodes: pulse animation */
+.tree-node--comparing circle {
+	animation: nodePulse 600ms ease-in-out infinite;
+}
+
+/* Swapping nodes: brief scale */
+.tree-node--swapping circle {
+	animation: barSwap var(--transition-slow) ease-in-out;
+}
+
+/* Sorted nodes: subtle celebrate */
+.tree-node--sorted circle {
+	animation: barSorted 300ms ease-out;
+}
+
+/* Tree edges */
+.tree-edge {
+	transition: stroke var(--transition-normal);
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Code Panel Line Highlight Transition                                           */
+
+/* --------------------------------------------------------------------------- */
+
+.code-line {
+	transition:
+		background-color var(--transition-fast),
+		border-left-color var(--transition-fast);
+}
+
+/* New active line: flash in */
+.code-line.active.is-new {
+	animation: lineFlash 300ms ease-out both;
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Button Interactive States                                                      */
+
+/* --------------------------------------------------------------------------- */
+
+.btn {
+	position: relative;
+	overflow: hidden;
+}
+
+/* Ripple effect on click */
+.btn-ripple {
+	position: absolute;
+	border-radius: 50%;
+	width: 6px;
+	height: 6px;
+	background: rgb(255 255 255 / 40%);
+	transform: scale(0);
+	pointer-events: none;
+	animation: ripple 500ms ease-out forwards;
+}
+
+.btn-primary .btn-ripple {
+	background: rgb(255 255 255 / 30%);
+}
+
+.btn-ghost .btn-ripple {
+	background: rgb(100 116 139 / 20%);
+}
+
+/* Play button running indicator */
+.btn-primary.is-running {
+	background-color: var(--color-accent-hover);
+}
+
+.btn-primary.is-running::before {
+	content: "";
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border: 2px solid rgb(255 255 255 / 40%);
+	border-top-color: #fff;
+	border-radius: 50%;
+	margin-right: 6px;
+	animation: spin 700ms linear infinite;
+	vertical-align: middle;
+	flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Panel Entrance                                                                  */
+
+/* --------------------------------------------------------------------------- */
+
+.panel {
+	animation: fadeIn 250ms ease-out both;
+}
+
+.tutorial-panel {
+	animation: slideDown 300ms ease-out both;
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Stat Value Update Flash                                                        */
+
+/* --------------------------------------------------------------------------- */
+
+@keyframes statFlash {
+	0% {
+		color: var(--color-comparing);
+		transform: scale(1.1);
+	}
+
+	100% {
+		color: inherit;
+		transform: scale(1);
+	}
+}
+
+.stat-value.is-updating {
+	animation: statFlash 250ms ease-out both;
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Speed Slider Thumb Hover                                                       */
+
+/* --------------------------------------------------------------------------- */
+
+.speed-slider {
+	transition: opacity var(--transition-fast);
+}
+
+.speed-slider:hover {
+	opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Reduced Motion Overrides                                                       */
+
+/* --------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+
+	.tutorial-description {
+		animation: none;
+	}
+
+	.array-bar-fill {
+		transition: background-color 0.01ms;
+	}
+
+	.tree-node circle {
+		transition: fill 0.01ms;
+	}
+
+	.code-line {
+		transition: background-color 0.01ms;
+	}
+}

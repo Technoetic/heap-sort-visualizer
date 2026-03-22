@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heap Sort Visualizer</title>
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="header-left">
+        <h1 class="title">Heap Sort</h1>
+        <span class="subtitle">Interactive Visualizer</span>
+      </div>
+      <div class="header-controls">
+        <div class="speed-control">
+          <label for="speedSlider">Speed</label>
+          <input type="range" id="speedSlider" min="0" max="5" value="2" step="1">
+          <span id="speedDisplay">1x</span>
+        </div>
+        <div class="play-controls">
+          <button id="stepBackBtn" class="btn btn-secondary" title="Step Back">&#9664;&#9664;</button>
+          <button id="playBtn" class="btn btn-primary" title="Play">&#9654; Play</button>
+          <button id="pauseBtn" class="btn btn-secondary" title="Pause" disabled>&#10074;&#10074; Pause</button>
+          <button id="stepBtn" class="btn btn-secondary" title="Step Forward">&#9654;&#9654;</button>
+          <button id="resetBtn" class="btn btn-secondary" title="Reset">&#8634; Reset</button>
+          <button id="randomBtn" class="btn btn-accent" title="Random Array">&#127922; Random</button>
+        </div>
+        <span id="stepDisplay" class="step-display">0 / 0</span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="visualization-area">
+        <div class="tree-section">
+          <h3 class="section-title">Binary Tree</h3>
+          <div id="treeContainer" class="tree-container"></div>
+        </div>
+        <div class="array-section">
+          <h3 class="section-title">Array</h3>
+          <div id="arrayContainer" class="array-container"></div>
+        </div>
+      </section>
+
+      <section class="code-section">
+        <div class="code-header">
+          <h3 class="section-title">Algorithm</h3>
+          <select id="functionSelect" class="function-select" aria-label="Select algorithm function">
+            <option value="heapSort">heapSort()</option>
+            <option value="buildMaxHeap">buildMaxHeap()</option>
+            <option value="maxHeapify">maxHeapify()</option>
+          </select>
+        </div>
+        <div id="codeContent" class="code-content"></div>
+        <div class="stats">
+          <div class="stat-item">
+            <span class="stat-label">Comparisons</span>
+            <span id="comparisons" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Swaps</span>
+            <span id="swaps" class="stat-value">0</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="tutorial-panel">
+      <div class="tutorial-content">
+        <h3 class="section-title">Description</h3>
+        <p id="description" class="description-text">💡 힙(Heap)이란? 배열을 트리 모양으로 보는 방법입니다. 규칙은 하나 — "부모는 항상 자식보다 크다". 이 규칙으로 가장 큰 값을 맨 위로 올린 뒤, 하나씩 뒤로 보내면 정렬이 됩니다. Play를 눌러 과정을 확인하세요!</p>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-color" style="background:#E5E7EB"></span>Default</div>
+        <div class="legend-item"><span class="legend-color" style="background:#3B82F6"></span>Comparing</div>
+        <div class="legend-item"><span class="legend-color" style="background:#F59E0B"></span>Swapping</div>
+        <div class="legend-item"><span class="legend-color" style="background:#10B981"></span>Sorted</div>
+      </div>
+    </section>
+
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

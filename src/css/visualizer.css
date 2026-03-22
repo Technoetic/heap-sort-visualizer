@@ -1,0 +1,422 @@
+/* =============================================================================
+   visualizer.css - Tree SVG + Array Bar Chart Styles
+   Heap Sort Visualizer
+   ============================================================================= */
+
+/* --------------------------------------------------------------------------- */
+
+/* Tree Panel                                                                     */
+
+/* --------------------------------------------------------------------------- */
+
+.tree-section {
+	flex: 1;
+}
+
+.tree-panel {
+	background-color: var(--color-bg-primary);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-xl);
+	box-shadow: var(--shadow-sm);
+	overflow: hidden;
+}
+
+.tree-panel-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--spacing-md) var(--spacing-lg);
+	border-bottom: 1px solid var(--color-border-light);
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* SVG Tree Container                                                             */
+
+/* --------------------------------------------------------------------------- */
+
+#treeContainer {
+	width: 100%;
+	min-height: 280px;
+	max-height: 420px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--spacing-md) var(--spacing-lg) var(--spacing-lg);
+	overflow: hidden;
+}
+
+#treeContainer svg {
+	width: 100%;
+	height: 100%;
+	max-height: 380px;
+	display: block;
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Tree SVG Elements                                                              */
+
+/* --------------------------------------------------------------------------- */
+
+/* Edges (lines between nodes) */
+.tree-edge {
+	stroke: var(--color-border);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	transition: stroke var(--transition-normal);
+}
+
+/* Node circles */
+.tree-node circle {
+	r: 20;
+	fill: var(--color-default);
+	stroke: #d1d5db;
+	stroke-width: 1.5;
+	transition:
+		fill var(--transition-normal),
+		stroke var(--transition-normal),
+		r var(--transition-fast);
+}
+
+/* Node text labels */
+.tree-node text {
+	font-family: var(--font-family-system);
+	font-size: 13px;
+	font-weight: 600;
+	fill: var(--color-text-primary);
+	text-anchor: middle;
+	dominant-baseline: central;
+	pointer-events: none;
+	user-select: none;
+}
+
+/* Node index labels (small, below node) */
+.tree-node .node-index {
+	font-size: 9px;
+	font-weight: 500;
+	fill: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Node State Colors                                                              */
+
+/* --------------------------------------------------------------------------- */
+
+.tree-node--comparing circle {
+	fill: var(--color-comparing);
+	stroke: #2563eb;
+	stroke-width: 2;
+}
+
+.tree-node--comparing text {
+	fill: #fff;
+}
+
+.tree-node--swapping circle {
+	fill: var(--color-swapping);
+	stroke: #d97706;
+	stroke-width: 2;
+}
+
+.tree-node--swapping text {
+	fill: #fff;
+}
+
+.tree-node--sorted circle {
+	fill: var(--color-sorted);
+	stroke: #059669;
+	stroke-width: 2;
+}
+
+.tree-node--sorted text {
+	fill: #fff;
+}
+
+.tree-node--heap circle {
+	fill: var(--color-heap);
+	stroke: #7c3aed;
+	stroke-width: 2;
+}
+
+.tree-node--heap text {
+	fill: #fff;
+}
+
+.tree-node--root circle {
+	stroke-width: 2.5;
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Empty / Loading State                                                          */
+
+/* --------------------------------------------------------------------------- */
+
+.tree-empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 200px;
+	color: var(--color-text-muted);
+	font-size: var(--font-size-sm);
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Array Panel                                                                    */
+
+/* --------------------------------------------------------------------------- */
+
+.array-section {
+	flex-shrink: 0;
+}
+
+.array-panel {
+	background-color: var(--color-bg-primary);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-xl);
+	box-shadow: var(--shadow-sm);
+	overflow: hidden;
+}
+
+.array-panel-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--spacing-md) var(--spacing-lg);
+	border-bottom: 1px solid var(--color-border-light);
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Array Bar Chart                                                                */
+
+/* --------------------------------------------------------------------------- */
+
+#arrayContainer {
+	padding: var(--spacing-md) var(--spacing-lg) var(--spacing-lg);
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	gap: 3px;
+	height: 140px;
+	overflow: hidden;
+}
+
+/* Individual array bar */
+.array-bar {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-end;
+	flex: 1;
+	min-width: 0;
+	max-width: 48px;
+	position: relative;
+	cursor: default;
+}
+
+/* Bar fill element */
+.array-bar-fill {
+	width: 100%;
+	border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+	background-color: var(--color-default);
+	min-height: 4px;
+	transition:
+		height var(--transition-slow),
+		background-color var(--transition-normal),
+		transform var(--transition-normal);
+	will-change: background-color;
+	box-shadow: inset 0 1px 0 rgb(255 255 255 / 15%);
+}
+
+/* Bar value label (inside/above bar) */
+.array-bar-label {
+	position: absolute;
+	top: -18px;
+	left: 50%;
+	transform: translateX(-50%);
+	font-size: 10px;
+	font-weight: 600;
+	color: var(--color-text-secondary);
+	white-space: nowrap;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Bar index label (below bar) */
+.array-bar-index {
+	font-size: 9px;
+	font-weight: 500;
+	color: var(--color-text-muted);
+	margin-top: 3px;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Array Bar State Colors                                                         */
+
+/* --------------------------------------------------------------------------- */
+
+.array-bar-fill--comparing {
+	background-color: var(--color-comparing);
+	box-shadow:
+		0 0 0 2px rgb(59 130 246 / 20%),
+		inset 0 1px 0 rgb(255 255 255 / 25%);
+}
+
+.array-bar-fill--swapping {
+	background-color: var(--color-swapping);
+	box-shadow:
+		0 0 0 2px rgb(245 158 11 / 20%),
+		inset 0 1px 0 rgb(255 255 255 / 25%);
+}
+
+.array-bar-fill--sorted {
+	background-color: var(--color-sorted);
+	box-shadow:
+		0 0 0 2px rgb(16 185 129 / 15%),
+		inset 0 1px 0 rgb(255 255 255 / 20%);
+}
+
+.array-bar-fill--heap {
+	background-color: var(--color-heap);
+	box-shadow:
+		0 0 0 2px rgb(139 92 246 / 15%),
+		inset 0 1px 0 rgb(255 255 255 / 20%);
+}
+
+/* Label color changes matching state */
+.array-bar--comparing .array-bar-label {
+	color: var(--color-comparing);
+}
+
+.array-bar--swapping .array-bar-label {
+	color: var(--color-swapping);
+}
+
+.array-bar--sorted .array-bar-label {
+	color: var(--color-sorted);
+}
+
+.array-bar--heap .array-bar-label {
+	color: var(--color-heap);
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Array Indices Row (optional reference row)                                    */
+
+/* --------------------------------------------------------------------------- */
+
+.array-indices {
+	display: flex;
+	gap: 3px;
+	padding: var(--spacing-xs) var(--spacing-lg) var(--spacing-sm);
+	justify-content: center;
+}
+
+.array-index-cell {
+	flex: 1;
+	max-width: 48px;
+	text-align: center;
+	font-size: 9px;
+	font-weight: 500;
+	color: var(--color-text-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Responsive                                                                     */
+
+/* --------------------------------------------------------------------------- */
+
+@media (width <= 1024px) {
+	#treeContainer {
+		min-height: 220px;
+		max-height: 320px;
+	}
+
+	#arrayContainer {
+		height: 120px;
+	}
+}
+
+@media (width <= 768px) {
+	#treeContainer {
+		min-height: 180px;
+		max-height: 260px;
+		padding: var(--spacing-sm) var(--spacing-md) var(--spacing-md);
+	}
+
+	#arrayContainer {
+		height: 100px;
+		gap: 2px;
+		padding: var(--spacing-sm) var(--spacing-md) var(--spacing-md);
+	}
+
+	.array-bar-label {
+		font-size: 9px;
+		top: -16px;
+	}
+
+	.array-bar-index {
+		font-size: 8px;
+	}
+}
+
+/* === Fix: Force index label color to always be gray === */
+.array-bar-index {
+  color: #94a3b8 !important;
+}
+.array-bar-label {
+  color: #1e293b !important;
+}
+
+/* === Fix: Array bar wrapper for index below === */
+.array-bar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  max-width: 50px;
+  min-width: 20px;
+  height: 100%;
+}
+
+.array-bar-wrapper .array-bar {
+  width: 100%;
+  flex: none;
+  position: relative;
+}
+
+.array-bar-wrapper .array-bar-index {
+  margin-top: 4px;
+  font-size: 0.625rem;
+  color: #94a3b8 !important;
+  text-align: center;
+}
+
+/* === Fix: Array container for index labels below bars === */
+#arrayContainer {
+  padding-bottom: 24px !important;
+  height: 160px !important;
+}
+
+.array-bar-wrapper {
+  justify-content: flex-end;
+}
+
+.array-bar-wrapper .array-bar-index {
+  position: absolute;
+  bottom: -18px;
+}
+
+.array-bar-wrapper {
+  position: relative;
+}

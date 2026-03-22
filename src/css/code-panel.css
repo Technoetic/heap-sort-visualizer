@@ -1,0 +1,374 @@
+/* =============================================================================
+   code-panel.css - Code Display Panel Styles
+   Heap Sort Visualizer
+   ============================================================================= */
+
+/* --------------------------------------------------------------------------- */
+
+/* Code Panel Container                                                           */
+
+/* --------------------------------------------------------------------------- */
+
+.code-panel {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+}
+
+.code-section {
+	background-color: var(--color-bg-primary);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-xl);
+	box-shadow: var(--shadow-sm);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Code Panel Header                                                              */
+
+/* --------------------------------------------------------------------------- */
+
+.code-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--spacing-md) var(--spacing-lg);
+	border-bottom: 1px solid var(--color-border-light);
+	background-color: var(--color-bg-primary);
+	gap: var(--spacing-md);
+	flex-shrink: 0;
+}
+
+.code-header-left {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-sm);
+}
+
+/* Terminal-style window dots */
+.code-header-dots {
+	display: flex;
+	gap: 5px;
+	align-items: center;
+}
+
+.code-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+}
+
+.code-dot--close {
+	background-color: #ff5f57;
+}
+
+.code-dot--min {
+	background-color: #febc2e;
+}
+
+.code-dot--max {
+	background-color: #28c840;
+}
+
+.code-title {
+	font-size: var(--font-size-sm);
+	font-weight: 600;
+	color: var(--color-text-primary);
+	letter-spacing: -0.01em;
+	margin-left: var(--spacing-xs);
+}
+
+/* Function selector dropdown */
+.function-select {
+	appearance: none;
+	font-size: var(--font-size-xs);
+	font-weight: 500;
+	font-family: var(--font-family-system);
+	color: var(--color-text-secondary);
+	background-color: var(--color-bg-secondary);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+	padding: 4px var(--spacing-lg) 4px var(--spacing-sm);
+	cursor: pointer;
+	outline: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2364748B' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 8px center;
+	transition:
+		border-color var(--transition-fast),
+		background-color var(--transition-fast);
+}
+
+.function-select:hover {
+	border-color: var(--color-text-muted);
+	background-color: var(--color-bg-tertiary);
+}
+
+.function-select:focus {
+	border-color: var(--color-accent);
+	background-color: var(--color-bg-primary);
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Code Content Area                                                              */
+
+/* --------------------------------------------------------------------------- */
+
+.code-content {
+	flex: 1;
+	overflow-y: auto;
+	padding: var(--spacing-md) 0;
+	background-color: #fafafa;
+	font-family: var(--font-family-mono);
+	font-size: var(--font-size-base);
+	line-height: 1.7;
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-border) transparent;
+}
+
+.code-content::-webkit-scrollbar {
+	width: 4px;
+}
+
+.code-content::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.code-content::-webkit-scrollbar-thumb {
+	background: var(--color-border);
+	border-radius: var(--radius-full);
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Code Lines                                                                     */
+
+/* --------------------------------------------------------------------------- */
+
+.code-line {
+	display: flex;
+	align-items: baseline;
+	gap: 0;
+	padding: 1px var(--spacing-lg) 1px 0;
+	border-left: 2px solid transparent;
+	transition:
+		background-color var(--transition-fast),
+		border-color var(--transition-fast);
+	cursor: default;
+}
+
+.code-line:hover {
+	background-color: rgb(0 0 0 / 2%);
+}
+
+/* Line number gutter */
+.code-line-number {
+	flex-shrink: 0;
+	width: 40px;
+	text-align: right;
+	padding-right: var(--spacing-md);
+	font-size: var(--font-size-xs);
+	color: var(--color-text-muted);
+	user-select: none;
+	font-variant-numeric: tabular-nums;
+	line-height: inherit;
+}
+
+/* Line text content */
+.code-line-text {
+	flex: 1;
+	white-space: pre;
+	overflow: visible;
+	color: var(--color-text-primary);
+	font-size: var(--font-size-base);
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Active / Highlighted Line                                                      */
+
+/* --------------------------------------------------------------------------- */
+
+.code-line.active {
+	background-color: var(--color-code-highlight-bg);
+	border-left-color: var(--color-code-highlight);
+}
+
+.code-line.active .code-line-number {
+	color: var(--color-code-highlight);
+	font-weight: 600;
+}
+
+.code-line.active .code-line-text {
+	color: var(--color-text-primary);
+	font-weight: 500;
+}
+
+/* Execution cursor indicator */
+.code-line.active::after {
+	content: "";
+	display: block;
+	position: absolute;
+	right: var(--spacing-lg);
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background-color: var(--color-code-highlight);
+	opacity: 0.7;
+}
+
+.code-line {
+	position: relative;
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Syntax Highlighting Tokens                                                     */
+
+/* --------------------------------------------------------------------------- */
+
+.token-keyword {
+	color: #7c3aed;
+	font-weight: 600;
+}
+
+.token-function {
+	color: #2563eb;
+}
+
+.token-number {
+	color: #d97706;
+}
+
+.token-string {
+	color: #059669;
+}
+
+.token-comment {
+	color: #94a3b8;
+	font-style: italic;
+}
+
+.token-operator {
+	color: #dc2626;
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Stats Bar                                                                      */
+
+/* --------------------------------------------------------------------------- */
+
+.stats {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-lg);
+	padding: var(--spacing-md) var(--spacing-lg);
+	border-top: 1px solid var(--color-border-light);
+	background-color: var(--color-bg-primary);
+	flex-shrink: 0;
+}
+
+.stat-item {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-xs);
+	font-size: var(--font-size-sm);
+}
+
+.stat-label {
+	color: var(--color-text-secondary);
+	font-weight: 400;
+}
+
+.stat-value {
+	font-weight: 700;
+	color: var(--color-text-primary);
+	font-variant-numeric: tabular-nums;
+	min-width: 28px;
+	text-align: right;
+}
+
+.stat-value--comparisons {
+	color: var(--color-comparing);
+}
+
+.stat-value--swaps {
+	color: var(--color-swapping);
+}
+
+.stats-divider {
+	width: 1px;
+	height: 16px;
+	background-color: var(--color-border);
+}
+
+/* --------------------------------------------------------------------------- */
+
+/* Mobile: Code Panel Toggle                                                      */
+
+/* --------------------------------------------------------------------------- */
+
+@media (width <= 1024px) {
+	.code-panel {
+		order: 2;
+	}
+
+	.code-panel.is-hidden {
+		display: none;
+	}
+
+	.code-toggle-btn {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-xs);
+		font-size: var(--font-size-sm);
+		font-weight: 500;
+		color: var(--color-text-secondary);
+		background: var(--color-bg-primary);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		padding: var(--spacing-xs) var(--spacing-md);
+		cursor: pointer;
+		transition: all var(--transition-fast);
+	}
+
+	.code-toggle-btn:hover {
+		background-color: var(--color-bg-secondary);
+		color: var(--color-text-primary);
+	}
+
+	.code-content {
+		max-height: 280px;
+	}
+}
+
+@media (width <= 768px) {
+	.code-header {
+		padding: var(--spacing-sm) var(--spacing-md);
+	}
+
+	.code-content {
+		max-height: 220px;
+	}
+
+	.stats {
+		padding: var(--spacing-sm) var(--spacing-md);
+		gap: var(--spacing-md);
+	}
+
+	.code-dot {
+		width: 8px;
+		height: 8px;
+	}
+
+	.function-select {
+		font-size: 11px;
+	}
+}
